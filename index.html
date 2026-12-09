@@ -1,5 +1,6 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><title>Content Hub</title><style>:root{--bg:#FFF6EC;--card:#fff;--mint:#EAF4F3;--ink:#1f2a2a;--mute:#5d6f6e;--teal:#0E7C7B;--orange:#F4A259;--line:#CFE0DE;--err:#b3261e;--chip:#EAF4F3;--shadow:0 1px 2px rgba(14,124,123,.08)}
-@media (prefers-color-scheme:dark){:root{--bg:#121a1a;--card:#1b2626;--mint:#1f2f2f;--ink:#e6efee;--mute:#9db1b0;--teal:#3fb8b6;--orange:#f4a259;--line:#2f4342;--err:#ff8a80;--chip:#243635;--shadow:none}}
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><title>Content Hub</title><style>:root{--bg:#FBF6EE;--card:#FFFFFF;--mint:#E6F2F1;--ink:#1A2424;--mute:#4E605F;--teal:#0B6E6D;--orange:#F4A259;--onteal:#FFFFFF;--line:#D3E2E0;--err:#B3261E;--chip:#E6F2F1;--shadow:0 1px 3px rgba(11,110,109,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1716;--card:#182221;--mint:#1C2B2A;--ink:#E7EFEE;--mute:#A7BAB9;--teal:#5CC8C4;--orange:#F4A259;--onteal:#0F1716;--line:#2C3E3D;--err:#FF8A80;--chip:#213231;--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0F1716;--card:#182221;--mint:#1C2B2A;--ink:#E7EFEE;--mute:#A7BAB9;--teal:#5CC8C4;--orange:#F4A259;--onteal:#0F1716;--line:#2C3E3D;--err:#FF8A80;--chip:#213231;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
@@ -10,7 +11,7 @@ h1{font-size:22px;margin:0 0 4px;color:var(--teal)}h2{font-size:17px;margin:0 0 
 .box h1{font-size:20px;margin:0 0 12px}
 input,button{font:inherit}
 .box input{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
-button.pri{margin-top:12px;width:100%;padding:10px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}
+button.pri{margin-top:12px;width:100%;padding:10px;border:0;border-radius:10px;background:var(--teal);color:var(--onteal);cursor:pointer}
 .err{color:var(--err);min-height:1.5em;margin:8px 0 0}
 #app{display:flex;min-height:100vh}
 #app[hidden],#lock[hidden]{display:none}
@@ -41,7 +42,7 @@ main{flex:1;min-width:0;padding:16px 16px 88px;max-width:1100px;margin:0 auto;wi
 .stat b{display:block;font-size:20px;color:var(--teal)}.stat span{font-size:12px;color:var(--mute)}
 .chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--ink);margin:2px 4px 2px 0;cursor:default}
 button.chip{cursor:pointer;font:inherit;font-size:13px;padding:4px 12px}
-button.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.chip.on{background:var(--teal);color:var(--onteal);border-color:var(--teal)}
 .chip.o{background:var(--orange);color:#1f2a2a;border-color:var(--orange)}
 .back{display:inline-block;margin-bottom:8px;text-decoration:none;font-size:14px}
 .prose{overflow-wrap:anywhere}
@@ -75,28 +76,50 @@ iframe.rep{width:100%;border:1px solid var(--line);border-radius:12px;background
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:8px}
 .cal .dh{font-size:11px;color:var(--mute);text-align:center}
 .cal .d{min-height:54px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px;font-size:11px;overflow:hidden}
-.cal .d.x{opacity:.35}.cal .d a{display:block;background:var(--teal);color:#fff;border-radius:4px;padding:0 3px;margin-top:2px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal .d.x{opacity:.35}.cal .d a{display:block;background:var(--teal);color:var(--onteal);border-radius:4px;padding:0 3px;margin-top:2px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .calnav{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .calnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 12px;cursor:pointer}
 .spark{display:block}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
 @media (min-width:768px){.side{display:flex}.tabs{display:none}main{padding:24px 28px 40px}.topbar .lockbtn{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}.cal .d{min-height:80px;font-size:12px}}
 @media (min-width:1100px){.board{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);grid-template-columns:none;overflow-x:auto;padding-bottom:8px}}
-</style></head><body><div id="lock"><form class="box" id="f"><h1>Content Hub</h1><input id="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" autofocus><button class="pri" type="submit">Mở</button><p class="err" id="e"></p></form></div><div id="app" hidden><aside class="side"><div class="brand">Content Hub</div><nav class="nav"></nav><button class="lockbtn" type="button">Khoá</button></aside><div style="flex:1;min-width:0"><div class="topbar" style="padding:8px 16px 0"><span></span><button class="lockbtn" type="button">Khoá</button></div><main id="main"></main></div></div><nav class="tabs" id="tabs"></nav><script>(function(){
+
+.rem{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mute);font-size:14px;cursor:pointer}.rem input{width:18px;height:18px;accent-color:var(--teal)}
+.themebtn{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14px}
+.box .themebtn{margin-top:8px;width:100%;padding:8px}.side .themebtn{margin-top:auto;padding:8px}.side .lockbtn{margin-top:6px}.tb{display:flex;gap:6px}
+@media (min-width:768px){.topbar .themebtn{display:none}}
+body,.box,.side,.card{transition:background-color .2s,color .2s}</style></head><body><div id="lock"><form class="box" id="f"><h1>Content Hub</h1><input id="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" autofocus><label class="rem"><input id="rem" type="checkbox" checked> Ghi nhớ trên thiết bị này</label><button class="pri" type="submit">Mở</button><p class="err" id="e"></p><button class="themebtn" type="button"></button></form></div><div id="app" hidden><aside class="side"><div class="brand">Content Hub</div><nav class="nav"></nav><button class="themebtn" type="button"></button><button class="lockbtn" type="button">Khoá</button></aside><div style="flex:1;min-width:0"><div class="topbar" style="padding:8px 16px 0"><span></span><span class="tb"><button class="themebtn" type="button"></button><button class="lockbtn" type="button">Khoá</button></span></div><main id="main"></main></div></div><nav class="tabs" id="tabs"></nav><script>(function(){
 "use strict";
 var PWK="ch.pw",BASE="s/",ID=/^[A-Za-z0-9._-]+$/;
 var NAV=[["tong-quan","Tổng quan","⌂"],["thi-truong","Thị trường","↗"],["doi-thu","Đối thủ & KOL","⚑","Đối thủ"],["kenh","Kênh của tôi","◔","Kênh"],["content","Content","▦"],["thu-vien","Thư viện","❖"]];
 var DETAIL={"thi-truong":"market-","doi-thu":"doithu-","content":"post-","thu-vien":"thuvien-"};
 var cache={},pw=null,token=0,R={};
+/* Keys: one AES key per (salt, iterations); the site uses a single salt so the key is derived once.
+ * "Ghi nhớ" stores that derived key NON-EXTRACTABLE in IndexedDB (never the password): it can decrypt
+ * this site on this device and yields nothing else. "Khoá" deletes it. */
+var keys={},pwOk=false;
 function sget(){try{return sessionStorage.getItem(PWK)}catch(e){return null}}
 function sset(v){try{sessionStorage.setItem(PWK,v)}catch(e){}}
 function sdel(){try{sessionStorage.removeItem(PWK)}catch(e){}}
-async function dec(buf,p){
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open("content-hub",1);r.onupgradeneeded=function(){r.result.createObjectStore("k")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+async function idbDo(mode,fn){var db=await idb();return new Promise(function(res,rej){var tx=db.transaction("k",mode),st=tx.objectStore("k"),q=fn(st);tx.oncomplete=function(){res(q&&q.result)};tx.onerror=function(){rej(tx.error)}})}
+async function remKeys(){try{return (await idbDo("readonly",function(s){return s.get("keys")}))||null}catch(e){return null}}
+async function saveKeys(){try{await idbDo("readwrite",function(s){return s.put(keys,"keys")})}catch(e){}}
+async function forgetKeys(){try{await idbDo("readwrite",function(s){return s.delete("keys")})}catch(e){}}
+function b64(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+async function keyFor(salt,it){
+  var id=b64(salt)+":"+it;
+  if(keys[id])return keys[id];
+  if(!pw){var x=new Error("pw");x.pw=true;throw x}
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),{name:"PBKDF2"},false,["deriveKey"]);
+  keys[id]=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:it},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return keys[id];
+}
+async function dec(buf){
   var v=new DataView(buf);
   if(new TextDecoder().decode(new Uint8Array(buf,0,4))!=="NVLT"||v.getUint8(4)!==1)throw new Error("format");
   var it=v.getUint32(5,false),salt=new Uint8Array(buf,9,16),iv=new Uint8Array(buf,25,12),ct=new Uint8Array(buf,37);
-  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),{name:"PBKDF2"},false,["deriveKey"]);
-  var key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:it},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var key=await keyFor(salt,it);
   var plain;
   try{plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct)}catch(e){var x=new Error("pw");x.pw=true;throw x}
   var s=new Response(new Blob([plain])).body.pipeThrough(new DecompressionStream("deflate"));
@@ -106,7 +129,7 @@ async function load(name){
   if(cache[name])return cache[name];
   var r=await fetch(BASE+name+".enc",{cache:"no-store"});
   if(!r.ok){var e=new Error("HTTP "+r.status);e.http=r.status;throw e}
-  var d=await dec(await r.arrayBuffer(),pw);cache[name]=d;return d;
+  var d=await dec(await r.arrayBuffer());cache[name]=d;return d;
 }
 function el(t,p,kids){
   var e=document.createElement(t);p=p||{};
@@ -311,8 +334,17 @@ async function render(){
   }
 }
 function lock(msg){
-  sdel();pw=null;cache={};$("app").hidden=true;$("lock").hidden=false;$("e").textContent=msg||"";$("p").value="";
+  sdel();forgetKeys();pw=null;keys={};pwOk=false;cache={};$("app").hidden=true;$("lock").hidden=false;$("e").textContent=msg||"";$("p").value="";
 }
+/* Theme: auto (follows the device) / light / dark, remembered per device. */
+var THK="ch.theme",THEMES=[["auto","◐ Tự động"],["light","☀ Sáng"],["dark","☾ Tối"]];
+function tget(){try{return localStorage.getItem(THK)||"auto"}catch(e){return "auto"}}
+function tset(t){try{localStorage.setItem(THK,t)}catch(e){}applyTheme(t)}
+function applyTheme(t){
+  if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
+  document.querySelectorAll(".themebtn").forEach(function(b){b.textContent=THEMES.find(function(x){return x[0]===t})[1]});
+}
+function nextTheme(){var t=tget(),i=THEMES.findIndex(function(x){return x[0]===t});tset(THEMES[(i+1)%THEMES.length][0])}
 function buildNav(){
   var side=document.querySelector(".side .nav"),tabs=$("tabs");
   NAV.forEach(function(n){
@@ -320,20 +352,33 @@ function buildNav(){
     tabs.appendChild(el("a",{href:"#/"+n[0],"data-sec":n[0]},[el("span",{class:"ic",text:n[2]}),el("span",{class:"t",text:n[3]||n[1]})]));
   });
   document.querySelectorAll(".lockbtn").forEach(function(b){b.addEventListener("click",function(){lock("");})});
+  document.querySelectorAll(".themebtn").forEach(function(b){b.addEventListener("click",nextTheme)});
 }
-async function open(p){
-  $("e").textContent="Đang mở…";
+/* p = typed password, or null to try the key remembered on this device. */
+async function open(p,quiet){
+  if(!quiet)$("e").textContent="Đang mở…";
   try{
-    pw=p;cache={};await load("tong-quan");
-    sset(p);$("lock").hidden=true;$("app").hidden=false;main=$("main");render();
+    pw=p;cache={};if(p)keys={};
+    await load("tong-quan");
+    pwOk=true;
+    if(p){
+      if($("rem").checked){await saveKeys();sdel()}else{sset(p)}
+    }
+    $("lock").hidden=true;$("app").hidden=false;main=$("main");render();
   }catch(e){
-    pw=null;
-    if(e.pw){sdel();$("e").textContent="Sai mật khẩu."}else{$("e").textContent="Không mở được: "+e.message}
+    pw=null;pwOk=false;
+    if(e.pw){
+      if(p){sdel();$("e").textContent="Sai mật khẩu."}
+      else{keys={};forgetKeys();$("e").textContent=quiet?"":"Mật khẩu đã đổi, nhập lại."}
+    }else{$("e").textContent="Không mở được: "+e.message}
   }
 }
-buildNav();
-window.addEventListener("hashchange",function(){if(pw)render()});
+buildNav();applyTheme(tget());
+window.addEventListener("hashchange",function(){if(pwOk)render()});
 $("f").addEventListener("submit",function(ev){ev.preventDefault();open($("p").value)});
-var saved=sget();if(saved)open(saved);
+(async function(){
+  var saved=sget();if(saved){open(saved);return}
+  var k=await remKeys();if(k&&Object.keys(k).length){keys=k;open(null,false)}
+})();
 })();
 </script></body></html>
