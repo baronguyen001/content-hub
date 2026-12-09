@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Báo cáo thị trường</title><style>:root{--bg:#FFF6EC;--card:#fff;--ink:#1f2a2a;--teal:#0E7C7B;--line:#CFE0DE;--err:#b3261e}@media (prefers-color-scheme:dark){:root{--bg:#121a1a;--card:#1b2626;--ink:#e6efee;--line:#2f4342}}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px}.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;width:100%;max-width:380px}h1{font-size:20px;margin:0 0 12px;color:var(--teal)}input{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}button{margin-top:12px;width:100%;padding:10px;font-size:16px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer}.err{color:var(--err);min-height:1.5em;margin:8px 0 0}ul{padding-left:18px}li{margin:8px 0}a{color:var(--teal)}small{opacity:.7}</style></head><body><form class="box" id="f"><h1>Báo cáo thị trường</h1><input id="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" autofocus><button type="submit">Mở</button><p class="err" id="e"></p></form><script>window.MR_DATA="idx.enc";
+window.MR_RENDER=function(d){
+  var b=document.querySelector(".box");
+  var h='<h1>Báo cáo thị trường</h1><ul>';
+  d.reports.forEach(function(r){
+    h+='<li><a href="'+encodeURI(r.path)+'">'+r.date+'</a> <small>'+r.kind+'</small><br>'+
+       r.title.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})+'</li>';
+  });
+  b.innerHTML=h+'</ul>';b.style.maxWidth="640px";
+};
+</script><script>
+(function(){
+"use strict";
+var PW="mr.pw";
+function sget(){try{return sessionStorage.getItem(PW)}catch(e){return null}}
+function sset(v){try{sessionStorage.setItem(PW,v)}catch(e){}}
+function sdel(){try{sessionStorage.removeItem(PW)}catch(e){}}
+async function dec(buf,pw){
+  var v=new DataView(buf);
+  if(new TextDecoder().decode(new Uint8Array(buf,0,4))!=="NVLT"||v.getUint8(4)!==1)throw new Error("format");
+  var it=v.getUint32(5,false),salt=new Uint8Array(buf,9,16),iv=new Uint8Array(buf,25,12),ct=new Uint8Array(buf,37);
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),{name:"PBKDF2"},false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:salt,iterations:it},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var plain;
+  try{plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct)}catch(e){var x=new Error("pw");x.pw=true;throw x}
+  var s=new Response(new Blob([plain])).body.pipeThrough(new DecompressionStream("deflate"));
+  return JSON.parse(await new Response(s).text());
+}
+var form=document.getElementById("f"),inp=document.getElementById("p"),err=document.getElementById("e");
+async function open(pw){
+  err.textContent="Đang mở…";
+  try{
+    var r=await fetch(window.MR_DATA,{cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    var data=await dec(await r.arrayBuffer(),pw);
+    sset(pw);window.MR_RENDER(data);
+  }catch(e){
+    if(e.pw){sdel();err.textContent="Sai mật khẩu.";}else{err.textContent="Không mở được: "+e.message;}
+  }
+}
+form.addEventListener("submit",function(ev){ev.preventDefault();open(inp.value)});
+var saved=sget();if(saved)open(saved);
+})();
+</script></body></html>
