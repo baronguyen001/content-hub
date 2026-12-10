@@ -197,6 +197,7 @@ R["thi-truong/d"]=function(d){
 };
 function docView(parent,label){return function(d){
   put([back(parent,label)].concat(head(d.title,d.sub)));
+  if(d.iframe)main.appendChild(frame(d.iframe));
   if(d.html)main.appendChild(el("div",{class:"prose",html:d.html}));
   put(accordions(d.tabs,false));
 }}
